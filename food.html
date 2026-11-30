@@ -133,6 +133,38 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <div class="hero-eyebrow">Black Friday 2026 Specials</div>
   <h1>Up to <em>Half Price</em></h1>
   <p class="hero-sub">Ends Friday 4 December 2026 · While stocks last · All prices ex GST</p>
+  <!-- COUNTDOWN (matches the email timer) -->
+  <style>
+  .cd-wrap{margin:4px 0 20px}
+  .cd-tag{display:inline-block;border-top:2px solid #F18B21;border-bottom:2px solid #F18B21;padding:8px 20px;margin:0 0 18px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.8rem,3.6vw,1.1rem)}
+  .cd-box{background:#2d2d2d;border:2px solid #F18B21;border-radius:6px;padding:10px 14px;min-width:64px}
+  .cd-num{display:block;font-size:clamp(1.7rem,8vw,2.25rem);font-weight:900;color:#F18B21;line-height:1}
+  .cd-lbl{display:block;font-size:.7rem;color:#999;text-transform:uppercase;letter-spacing:.14em;margin-top:4px}
+  .cd-colon{font-size:1.75rem;color:#F18B21;font-weight:900;vertical-align:middle;padding:0 2px 10px}
+  .cd-ended{font-weight:800;color:#F18B21;text-transform:uppercase;letter-spacing:.12em}
+  </style>
+  <div class="cd-wrap" id="cd-wrap">
+    <div class="cd-tag">Don&rsquo;t miss out &bull; Ending soon</div>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto" id="cd-table"><tr>
+      <td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div></td><td class="cd-colon">:</td><td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Hours</span></div></td><td class="cd-colon">:</td><td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Mins</span></div></td>
+    </tr></table>
+  </div>
+  <script>
+  (function(){
+    var END=new Date('2026-12-04T23:59:00+11:00').getTime(); // 11:59pm Friday 4 Dec 2026, Melbourne/Sydney time
+    function pad(n){return n<10?'0'+n:''+n;}
+    function tick(){
+      var ms=END-Date.now();
+      if(ms<=0){document.getElementById('cd-wrap').innerHTML='<div class="cd-ended">This offer has ended</div>';clearInterval(t);return;}
+      var m=Math.floor(ms/60000);
+      document.getElementById('cd-d').textContent=pad(Math.floor(m/1440));
+      document.getElementById('cd-h').textContent=pad(Math.floor(m%1440/60));
+      document.getElementById('cd-m').textContent=pad(m%60);
+    }
+    var t=setInterval(tick,1000);tick();
+  })();
+  </script>
+
   
   
 </section>
