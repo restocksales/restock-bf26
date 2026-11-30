@@ -139,25 +139,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </style>
   <div class="cd-wrap" id="cd-wrap">
     <div class="cd-tag">Don&rsquo;t miss out &bull; Ending soon</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto" id="cd-table"><tr>
-      <td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div></td><td class="cd-colon">:</td><td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Hours</span></div></td><td class="cd-colon">:</td><td align="center" style="padding:0 6px;"><div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Mins</span></div></td>
-    </tr></table>
+    <div style="margin:0 auto;text-align:center"><img src="https://s.mmgo.io/t/DJ4U" alt="Countdown to the end of Black Friday" style="display:inline-block;max-width:100%;height:auto;border:0"></div>
   </div>
-  <script>
-  (function(){
-    var END=new Date('2026-12-04T23:59:00+11:00').getTime(); // 11:59pm Friday 4 Dec 2026, Melbourne/Sydney time
-    function pad(n){return n<10?'0'+n:''+n;}
-    function tick(){
-      var ms=END-Date.now();
-      if(ms<=0){document.getElementById('cd-wrap').innerHTML='<div class="cd-ended">This offer has ended</div>';clearInterval(t);return;}
-      var m=Math.floor(ms/60000);
-      document.getElementById('cd-d').textContent=pad(Math.floor(m/1440));
-      document.getElementById('cd-h').textContent=pad(Math.floor(m%1440/60));
-      document.getElementById('cd-m').textContent=pad(m%60);
-    }
-    var t=setInterval(tick,1000);tick();
-  })();
-  </script>
 
   <div class="hero-badges">
     <span class="badge" id="badge-count">Loading...</span>
